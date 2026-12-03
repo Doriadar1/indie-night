@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ערב אינדי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Rubik:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#e0674a; --hot:#c2462c; --rose:#f2c14e; --gold:#f2c14e; --plum:#1c2a2b; --ink:#fbf3e4; --teal:#3f8f8a;
+  --bg1:#1c2a2b; --bg2:#2f4a46; --bg3:#3b2a25;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:Rubik,system-ui,sans-serif;color:var(--ink);overflow-x:hidden;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3),var(--bg1));
+  background-size:400% 400%;animation:bgshift 18s ease infinite;min-height:100dvh;
+}
+@keyframes bgshift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* floating hearts layer */
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fh{position:absolute;bottom:-60px;opacity:.75;animation:rise linear forwards;filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) rotate(0) scale(var(--s));opacity:0}
+  10%{opacity:.85}
+  50%{transform:translateY(-55vh) translateX(var(--dx)) rotate(20deg) scale(var(--s))}
+  100%{transform:translateY(-115vh) translateX(calc(var(--dx)*-1)) rotate(-20deg) scale(var(--s));opacity:0}
+}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#fff;pointer-events:none;z-index:50;
+  box-shadow:0 0 10px #fff,0 0 20px var(--gold)}
+
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:22px 16px 40px;min-height:100dvh;
+  display:flex;flex-direction:column;align-items:center}
+
+header{text-align:center;margin-top:6px}
+.eng{font-family:"Special Elite",monospace;font-size:19px;color:var(--gold);text-shadow:0 2px 0 var(--plum);letter-spacing:.5px}
+h1{font-family:"Suez One",serif;font-size:clamp(46px,14vw,72px);margin:0;line-height:1;
+  background:linear-gradient(180deg,#fff 30%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 var(--hot)) drop-shadow(0 8px 18px rgba(58,10,63,.5));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.sub{margin:8px 0 0;font-size:16px;opacity:.95}
+
+/* HOME */
+#home{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:26px;width:100%}
+.big{
+  position:relative;width:min(300px,78vw);aspect-ratio:1/1;border:0;cursor:pointer;background:none;padding:0;
+  animation:beat 1.3s ease-in-out infinite;
+}
+.big svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.big span{position:relative;display:block;font-family:"Suez One",serif;font-size:clamp(34px,10vw,46px);color:#fff;
+  text-shadow:0 3px 0 #7a2a18,0 0 18px rgba(255,255,255,.6);margin-top:-8%}
+.big small{position:relative;display:block;font-size:15px;font-weight:600;opacity:.95;margin-top:4px}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.08)}28%{transform:scale(.98)}42%{transform:scale(1.05)}70%{transform:scale(1)}}
+.big:active{animation:none;transform:scale(.94)}
+.row{display:flex;gap:14px;width:100%;justify-content:center}
+.small{
+  flex:1;max-width:200px;border:0;border-radius:999px;padding:16px 10px;cursor:pointer;
+  font-family:"Suez One",serif;font-size:22px;color:var(--plum);
+  background:linear-gradient(180deg,#6fc2bb,var(--teal));color:#fff;box-shadow:0 6px 0 #1f5552,0 12px 22px rgba(58,10,63,.35);
+  transition:transform .15s}
+.small.up{background:linear-gradient(180deg,#f7d98a,var(--gold));color:#1c2a2b;box-shadow:0 6px 0 #8a6a10,0 12px 22px rgba(58,10,63,.35)}
+.small:active{transform:translateY(4px);box-shadow:0 2px 0 #c2307a}
+.small em{font-style:normal;display:block;font-family:Rubik;font-size:13px;font-weight:600;opacity:.75}
+.count{font-size:14px;opacity:.85;text-align:center}
+
+/* RESULT — full screen photo */
+#result{display:none;position:fixed;inset:0;z-index:20;background:#0a0a0a;overflow:hidden}
+.card{position:absolute;inset:0;display:block;overflow:hidden;cursor:pointer;color:#fff;text-decoration:none}
+.bg{position:absolute;inset:-60px;background-size:cover;background-position:center;
+  filter:blur(30px) brightness(.55) saturate(1.4)}
+.card img{position:absolute;top:0;left:0;width:100%;height:min(100dvh,132vw);object-fit:cover;object-position:50% 40%;
+  -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent);
+  animation:kenburns 14s ease-in-out infinite alternate;transform-origin:50% 30%}
+@media (min-aspect-ratio:4/5){.card img{height:100%;object-fit:contain;-webkit-mask-image:none;mask-image:none}}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.05)}}
+.card.enter{animation:zoomin .8s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes zoomin{0%{transform:scale(1.25);opacity:0;filter:blur(8px)}100%{transform:none;opacity:1;filter:none}}
+.cap{position:absolute;inset:auto 0 0 0;padding:90px 20px calc(168px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(8,8,8,.97),rgba(8,8,8,.75) 55%,transparent)}
+.song{font-family:"Suez One",serif;font-size:clamp(28px,8.5vw,44px);line-height:1.1;margin:0;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.song.ltr{direction:ltr;text-align:left}
+.artist{font-size:17px;margin:8px 0 0;opacity:.95}
+.artist.ltr{direction:ltr;text-align:left}
+.tap{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.2);backdrop-filter:blur(4px);font-weight:600;font-size:15px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{background:rgba(255,255,255,.38)}}
+.mode{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none;
+  font-family:"Special Elite",monospace;font-size:18px;color:var(--gold);text-shadow:0 2px 0 var(--plum),0 0 12px rgba(0,0,0,.6)}
+.another{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;
+  border:0;border-radius:999px;padding:16px 32px;cursor:pointer;font-family:"Suez One",serif;font-size:25px;color:#fff;
+  background:linear-gradient(180deg,#f7d98a,var(--gold));color:#1c2a2b;box-shadow:0 6px 0 #8a6a10,0 14px 26px rgba(0,0,0,.45)}
+.another:active{transform:translate(-50%,4px);box-shadow:0 2px 0 #9e0040}
+.back{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;border:0;border-radius:999px;cursor:pointer;
+  padding:8px 14px;font:600 15px Rubik;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+
+.tools{display:flex;gap:10px;width:100%;justify-content:center}
+.tool{flex:1;max-width:200px;border:2px solid var(--gold);border-radius:14px;padding:11px 8px;cursor:pointer;
+  font:600 16px Rubik;color:#fff;background:rgba(255,255,255,.06)}
+.fav{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;border:0;border-radius:999px;cursor:pointer;
+  width:48px;height:48px;font-size:28px;line-height:48px;padding:0;color:#fff;background:rgba(0,0,0,.4);backdrop-filter:blur(4px)}
+.fav.on{color:var(--gold);background:rgba(224,103,74,.85)}
+.by{font-size:15px;margin:6px 0 0;opacity:.85;direction:ltr;text-align:left}
+.btns{position:absolute;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;padding:0 16px}
+.btns a{flex:1;max-width:170px;text-align:center;text-decoration:none;border-radius:14px;padding:11px 8px;font:700 16px Rubik;color:#fff;
+  background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}
+.btns a.yt{background:rgba(200,30,30,.85);border-color:rgba(255,120,120,.6)}
+.li .pl{text-decoration:none;font-size:15px;color:#fff;background:#b3261e;border-radius:999px;padding:6px 10px;white-space:nowrap}
+#pickBg{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
+#pick{display:none;position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:78dvh;overflow-y:auto;background:#1c2a2b;
+  border-radius:22px 22px 0 0;padding:16px 14px calc(24px + env(safe-area-inset-bottom));border-top:3px solid var(--gold)}
+#pick h3{margin:0 0 12px;font-family:"Suez One",serif;font-size:24px;display:flex;justify-content:space-between;align-items:center}
+#pick h3 button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 14px;font:600 15px Rubik;cursor:pointer}
+.opts{display:flex;flex-wrap:wrap;gap:9px}
+.opt{border:2px solid var(--teal);border-radius:999px;padding:10px 14px;background:rgba(63,143,138,.18);color:#fff;font:600 16px Rubik;cursor:pointer;direction:ltr}
+.opt b{color:var(--gold);font-weight:700;margin-left:6px}
+.opt.big2{border-color:var(--gold);background:rgba(242,193,78,.18);font-size:18px;padding:14px 18px}
+.side{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));border:0;border-radius:999px;cursor:pointer;
+  width:52px;height:52px;font-size:22px;padding:0;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+.side:disabled{opacity:.3}
+#prev{right:12px} #toList{left:12px}
+#list{display:none;position:fixed;inset:0;z-index:30;background:#0d0d0d;overflow-y:auto;padding:0 0 30px}
+.lhead{position:sticky;top:0;z-index:2;background:#0d0d0d;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom:2px solid var(--gold)}
+.lhead h2{margin:0 0 10px;font-family:"Suez One",serif;font-size:26px;display:flex;justify-content:space-between;align-items:center}
+.lhead h2 button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 14px;font:600 15px Rubik;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #555;border-radius:999px;padding:7px 12px;background:none;color:#fff;font:600 14px Rubik;cursor:pointer}
+.chip.on{background:var(--gold);color:#1c2a2b;border-color:var(--gold)}
+.chip.send{background:var(--pink);border-color:var(--pink)}
+.li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #222;cursor:pointer}
+.li .st{border:0;background:none;font-size:24px;color:#666;cursor:pointer;padding:0 4px}
+.li .st.on{color:var(--gold)}
+.li .tx{flex:1;min-width:0}
+.li .t{font-weight:700;font-size:17px}
+.li .a{font-size:13px;opacity:.7}
+.li.done .t{opacity:.45;text-decoration:line-through}
+.li .ok{font-size:13px;color:#7dff8a;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:80;background:var(--gold);color:#1c2a2b;
+  font-weight:700;padding:10px 18px;border-radius:999px;display:none}
+footer{margin-top:auto;padding-top:26px;font-size:13px;opacity:.8;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<main>
+  <header>
+    <div class="eng">Indie Night · Tel Aviv</div>
+    <h1>ערב אינדי</h1>
+  </header>
+
+  <section id="home">
+    <button class="big" id="goAll" aria-label="ערבב שיר">
+      <svg viewBox="0 0 100 94" aria-hidden="true"><defs>
+        <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ec8a6c"/><stop offset="1" stop-color="#b23f25"/></linearGradient>
+        <radialGradient id="hl" cx=".3" cy=".25" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="50" cy="47" r="45" fill="#141414" stroke="#f2c14e" stroke-width="2.5"/>
+        <circle cx="50" cy="47" r="38" fill="none" stroke="#2a2a2a" stroke-width="1.2"/><circle cx="50" cy="47" r="31" fill="none" stroke="#2a2a2a" stroke-width="1.2"/>
+        <circle cx="50" cy="47" r="29" fill="url(#hg)"/><circle cx="50" cy="47" r="45" fill="url(#hl)"/>
+      </svg>
+      <span>🔀 ערבב</span><small>מכל הרשימה</small>
+    </button>
+    <div class="row">
+      <button class="small up" id="goBand">לפי להקה<em>🎸 שיר אקראי שלה</em></button>
+      <button class="small" id="goBy">לפי מי שהביא<em>🙋 שיר אקראי שלו</em></button>
+    </div>
+    <div class="tools">
+      <button class="tool" id="openList">📜 רשימת השירים</button>
+      <button class="tool" id="sendFavs">★ שלח מועדפים</button>
+    </div>
+    <div class="count" id="count"></div>
+  </section>
+
+  <section id="result">
+    <a class="card" id="card" target="_blank" rel="noopener">
+      <div class="bg" id="bg"></div>
+      <img id="photo" alt="">
+      <div class="cap">
+        <p class="song" id="song"></p>
+        <p class="artist" id="artist"></p>
+        <p class="by" id="by"></p>
+      </div>
+    </a>
+    <div class="btns"><a id="chordsBtn" target="_blank" rel="noopener">🎸 אקורדים</a><a class="yt" id="ytBtn" target="_blank" rel="noopener">▶ השיר ביוטיוב</a></div>
+    <div class="mode" id="mode"></div>
+    <button class="another" id="another">עוד אחד 🎧</button>
+    <button class="back" id="back">→ בית</button>
+    <button class="fav" id="fav" aria-label="מועדף">☆</button>
+    <button class="side" id="prev" aria-label="השיר הקודם">↩</button>
+    <button class="side" id="toList" aria-label="רשימת השירים">📜</button>
+  </section>
+
+  <section id="list">
+    <div class="lhead">
+      <h2>רשימת השירים <button id="closeList">✕ סגור</button></h2>
+      <div class="chips">
+        <button class="chip on" id="fAll">הכל</button>
+        <button class="chip" id="fFav">★ מועדפים</button>
+        <button class="chip" id="fLeft">עוד לא שרנו</button>
+        <button class="chip send" id="sendFavs2">📤 שלח מועדפים</button>
+        <button class="chip" id="copyFavs">📋 העתק</button>
+      </div>
+    </div>
+    <div id="rows"></div>
+  </section>
+  <div id="pickBg"></div>
+  <section id="pick"><h3><span id="pickT"></span><button id="closePick">✕</button></h3><div class="opts" id="opts"></div></section>
+  <div class="toast" id="toast"></div>
+
+  <footer>ערב ג׳אם · 2026 · 📼 B-sides only</footer>
+</main>
+
+<script>
+const DATA = {"songs": [{"id": 1, "title": "Congratulations", "artist": "MGMT", "level": 3, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/mgmt/congratulations-chords-988437", "yt": "cB7IAXrCkO8"}, {"id": 2, "title": "Weird Fishes / Arpeggi", "artist": "Radiohead", "level": 2, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/radiohead/weird-fishes-arpeggi-chords-632943", "yt": "pcEJyvv6_kc"}, {"id": 3, "title": "Elephant", "artist": "Tame Impala", "level": 2, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/tame-impala/elephant-chords-1678409", "yt": "LnKUD_OztRE"}, {"id": 4, "title": "Race for the Prize", "artist": "The Flaming Lips", "level": 2, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-flaming-lips/race-for-the-prize-chords-836741", "yt": "bs56ygZplQA"}, {"id": 5, "title": "It's Real", "artist": "Real Estate", "level": 3, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/real-estate/its-real-chords-1130081", "yt": "4HWcViTXdYc"}, {"id": 6, "title": "The Crystal Lake", "artist": "Grandaddy", "level": 3, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/grandaddy/the-crystal-lake-chords-415626", "yt": "W5DsI_eCK7Y"}, {"id": 7, "title": "Put Your Number in My Phone", "artist": "Ariel Pink", "level": 3, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/ariel-pink/put-your-number-in-my-phone-chords-1714639", "yt": "TYoQ6WLuMq4"}, {"id": 8, "title": "Under the Pressure", "artist": "The War on Drugs", "level": 2, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-war-on-drugs/under-the-pressure-chords-3278096", "yt": "vkLOg252KRE"}, {"id": 9, "title": "It Is Not Meant to Be", "artist": "Tame Impala", "level": 3, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/tame-impala/it-is-not-meant-to-be-chords-2334935", "yt": "VpLXxFhy7s4"}, {"id": 10, "title": "This Must Be the Place (Naive Melody)", "artist": "Talking Heads", "level": 1, "by": ["Ariel Danan"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/talking-heads/this-must-be-the-place-naive-melody-chords-2005063", "yt": "Fb2q141rMNE"}, {"id": 11, "title": "I Heard Wonders", "artist": "David Holmes", "level": 3, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/david-holmes/i-heard-wonders-chords-3767867", "yt": "FSj4xuunMbo"}, {"id": 12, "title": "I Fought in a War", "artist": "Belle and Sebastian", "level": 3, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/belle-and-sebastian/i-fought-in-a-war-chords-947111", "yt": "nZweHG2L3Uc"}, {"id": 13, "title": "Mountain at My Gates", "artist": "Foals", "level": 2, "by": ["?"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/foals/mountain-at-my-gates-chords-1753248", "yt": "l_EIE5f2t6M"}, {"id": 14, "title": "Son of Sam", "artist": "Elliott Smith", "level": 2, "by": ["Beshet"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/elliott-smith/son-of-sam-chords-1069303", "yt": "afeAUndotas"}, {"id": 15, "title": "Wake Up", "artist": "Arcade Fire", "level": 1, "by": ["Beshet"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/arcade-fire/wake-up-chords-532785", "yt": "sJRPPUr1yic"}, {"id": 16, "title": "Beechwood Park", "artist": "The Zombies", "level": 3, "by": ["Beshet"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-zombies/beechwood-park-chords-1178358", "yt": "J15hFQdCO5E"}, {"id": 17, "title": "El Caminos in the West", "artist": "Grandaddy", "level": 3, "by": ["Beshet"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/grandaddy/el-caminos-in-the-west-chords-1180060", "yt": "z6lkoRV4dw4"}, {"id": 18, "title": "Sorted for E's & Wizz", "artist": "Pulp", "level": 2, "by": ["Beshet"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/pulp/sorted-for-es-and-wizz-chords-1026981", "yt": "pxDKjzNKIsM"}, {"id": 19, "title": "Waterfall", "artist": "The Stone Roses", "level": 2, "by": ["Beshet"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-stone-roses/waterfall-chords-2513820", "yt": "7NrLBlw9WZE"}, {"id": 20, "title": "Glory Days", "artist": "Pulp", "level": 3, "by": ["Beshet"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/pulp/glory-days-chords-903247", "yt": "zULEAMOcOP4"}, {"id": 21, "title": "בשבילך", "artist": "ברי סחרוף", "level": 2, "by": ["Beshet"], "he": true, "chords": "https://www.tab4u.com/tabs/songs/912_%D7%91%D7%A8%D7%99_%D7%A1%D7%97%D7%A8%D7%95%D7%A3_-_%D7%91%D7%A9%D7%91%D7%99%D7%9C%D7%9A.html", "yt": "mTftCdWol1M"}, {"id": 22, "title": "Mary", "artist": "Supergrass", "level": 3, "by": ["Dori Adar"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/supergrass/mary-chords-688996", "yt": "eLWm5ceH3PQ"}, {"id": 23, "title": "Moving", "artist": "Supergrass", "level": 2, "by": ["Dori Adar"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/supergrass/moving-chords-101395", "yt": "Q8w81AAK7to"}, {"id": 24, "title": "Richard III", "artist": "Supergrass", "level": 2, "by": ["Dori Adar"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/supergrass/richard-iii-chords-2837087", "yt": "UnXrrOxzZCE"}, {"id": 25, "title": "Jeremy", "artist": "Pearl Jam", "level": 1, "by": ["Dori Adar"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/pearl-jam/jeremy-chords-711614", "yt": "MS91knuzoOA"}, {"id": 26, "title": "Belle & Sebastian", "artist": "Belle and Sebastian", "level": 3, "by": ["Beshet"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/belle-and-sebastian/belle-and-sebastian-chords-61820", "yt": "jLPVRJS-hkg"}, {"id": 27, "title": "Lazy Line Painter Jane", "artist": "Belle and Sebastian", "level": 3, "by": ["Beshet"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/belle-and-sebastian/lazy-line-painter-jane-chords-913404", "yt": "aYtJGsoNYOw"}, {"id": 28, "title": "Last Nite", "artist": "The Strokes", "level": 1, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-strokes/last-nite-chords-22480", "yt": "TOypSnKFHrE"}, {"id": 29, "title": "Tighten Up", "artist": "The Black Keys", "level": 2, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-black-keys/tighten-up-chords-1025430", "yt": "mpaPBCBjSVc"}, {"id": 30, "title": "I Can Change", "artist": "LCD Soundsystem", "level": 3, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/lcd-soundsystem/i-can-change-chords-1022547", "yt": "tW8FKkVnqng"}, {"id": 31, "title": "Anemone", "artist": "The Brian Jonestown Massacre", "level": 3, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-brian-jonestown-massacre/anemone-chords-1725899", "yt": "StV9lElcvAY"}, {"id": 32, "title": "1979", "artist": "The Smashing Pumpkins", "level": 1, "by": ["Roni Fialkow", "Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-smashing-pumpkins/1979-chords-355074", "yt": "4aeETEoNfOg"}, {"id": 33, "title": "Just", "artist": "Radiohead", "level": 2, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/radiohead/just-chords-196011", "yt": "oIFLtNYI3Ls"}, {"id": 34, "title": "Heart-Shaped Box", "artist": "Nirvana", "level": 1, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/nirvana/heart-shaped-box-chords-1399119", "yt": "by6lyNC3D9Y"}, {"id": 35, "title": "Seven Nation Army", "artist": "The White Stripes", "level": 1, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-white-stripes/seven-nation-army-chords-52559", "yt": "0J2QdDbelmY"}, {"id": 36, "title": "100%", "artist": "Sonic Youth", "level": 3, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/sonic-youth/100-percent-chords-2681955", "yt": "N3gN9Up6hmc"}, {"id": 37, "title": "Squares", "artist": "The Beta Band", "level": 3, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/raleigh-ritchie/squares-chords-3216305", "yt": "kkjg3SgUUkY"}, {"id": 38, "title": "Electric Feel", "artist": "MGMT", "level": 1, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/mgmt/electric-feel-chords-838341", "yt": "MmZexg8sxyk"}, {"id": 39, "title": "Do I Wanna Know?", "artist": "Arctic Monkeys", "level": 1, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/arctic-monkeys/do-i-wanna-know-chords-1418189", "yt": "bpOSxM0rNPM"}, {"id": 40, "title": "Deadweight", "artist": "Beck", "level": 3, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/beck/deadweight-chords-3575174", "yt": "vptfm9D6owo"}, {"id": 41, "title": "Drive", "artist": "R.E.M.", "level": 2, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/r-e-m-/drive-chords-124089", "yt": "-UE7tXDKIus"}, {"id": 42, "title": "Plush", "artist": "Stone Temple Pilots", "level": 1, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/stone-temple-pilots/plush-chords-1833407", "yt": "V5UOC0C0x8Q"}, {"id": 43, "title": "The Less I Know the Better", "artist": "Tame Impala", "level": 1, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/tame-impala/the-less-i-know-the-better-chords-1752782", "yt": "2SUwOgmvzK4"}, {"id": 44, "title": "Only Happy When It Rains", "artist": "Garbage", "level": 2, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/garbage/only-happy-when-it-rains-chords-68926", "yt": "GpBFOJ3R0M4"}, {"id": 45, "title": "Love Will Tear Us Apart", "artist": "Joy Division", "level": 1, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/joy-division/love-will-tear-us-apart-chords-72612", "yt": "zuuObGsB0No"}, {"id": 46, "title": "Erase / Rewind", "artist": "The Cardigans", "level": 2, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-cardigans/erase-rewind-chords-1207231", "yt": "6WOYnv59Bi8"}, {"id": 47, "title": "Monkey Gone to Heaven", "artist": "Pixies", "level": 2, "by": ["Joshua Perry", "Dori Adar"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/pixies/monkey-gone-to-heaven-chords-1080860", "yt": "OncDlwNH9F0"}, {"id": 48, "title": "The Suburbs", "artist": "Arcade Fire", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/arcade-fire/the-suburbs-chords-955435", "yt": "5Euj9f3gdyM"}, {"id": 49, "title": "How Soon Is Now?", "artist": "The Smiths", "level": 1, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-smiths/how-soon-is-now-chords-84202", "yt": "hnpILIIo9ek"}, {"id": 50, "title": "Someday", "artist": "The Strokes", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-strokes/someday-chords-1724560", "yt": "knU9gRUWCno"}, {"id": 51, "title": "I Wanna Be Adored", "artist": "The Stone Roses", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-stone-roses/i-wanna-be-adored-chords-1715567", "yt": "4D2qcbu26gs"}, {"id": 52, "title": "Gouge Away", "artist": "Pixies", "level": 3, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/pixies/gouge-away-chords-1990079", "yt": "2twLJU_ggGI"}, {"id": 53, "title": "Do You Remember the First Time?", "artist": "Pulp", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/jack-johnson/do-you-remember-chords-577612", "yt": "sPGepgWupTw"}, {"id": 54, "title": "Gigantic", "artist": "Pixies", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/pixies/gigantic-chords-2761474", "yt": "xJncHEZ3URs"}, {"id": 55, "title": "Cut Your Hair", "artist": "Pavement", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/pavement/cut-your-hair-chords-462719", "yt": "QTTgpTeb0Z8"}, {"id": 56, "title": "Panic", "artist": "The Smiths", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-smiths/panic-chords-84208", "yt": "wMykYSQaG_c"}, {"id": 57, "title": "Cherub Rock", "artist": "The Smashing Pumpkins", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-smashing-pumpkins/cherub-rock-chords-1665889", "yt": "q-KE9lvU810"}, {"id": 58, "title": "Inbetween Days", "artist": "The Cure", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-cure/in-between-days-chords-64198", "yt": "scif2vfg1ug"}, {"id": 59, "title": "Just Like Heaven", "artist": "The Cure", "level": 1, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-cure/just-like-heaven-chords-39230", "yt": "n3nPiBai66M"}, {"id": 60, "title": "Lovesong", "artist": "The Cure", "level": 1, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-cure/lovesong-chords-44488", "yt": "ks_qOI0lzho"}, {"id": 61, "title": "Lullaby", "artist": "The Cure", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-cure/lullaby-chords-331989", "yt": "ijxk-fgcg7c"}, {"id": 62, "title": "A Forest", "artist": "The Cure", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-cure/a-forest-chords-647539", "yt": "xik-y0xlpZ0"}, {"id": 63, "title": "Disarm", "artist": "The Smashing Pumpkins", "level": 1, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-smashing-pumpkins/disarm-chords-3165", "yt": "d1acEVmnVhI"}, {"id": 64, "title": "O.K. With My Decay", "artist": "Grandaddy", "level": 3, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/grandaddy/ok-with-my-decay-chords-2494398", "yt": "k-zwEiZwmJk"}, {"id": 65, "title": "The Stars of Track and Field", "artist": "Belle and Sebastian", "level": 3, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/belle-and-sebastian/the-stars-of-track-and-field-chords-1409067", "yt": "iRybFTKAhOc"}, {"id": 66, "title": "Fell on Black Days", "artist": "Soundgarden", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/soundgarden/fell-on-black-days-chords-1681009", "yt": "ySzrJ4GRF7s"}, {"id": 67, "title": "Say It Ain't So", "artist": "Weezer", "level": 1, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/weezer/say-it-aint-so-chords-1006422", "yt": "ENXvZ9YRjbo"}, {"id": 68, "title": "Time to Pretend", "artist": "MGMT", "level": 1, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/mgmt/time-to-pretend-chords-719302", "yt": "B9dSYgd5Elk"}, {"id": 69, "title": "Buddy Holly", "artist": "Weezer", "level": 1, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/weezer/buddy-holly-chords-967382", "yt": "kemivUKb4f4"}, {"id": 70, "title": "Undone - The Sweater Song", "artist": "Weezer", "level": 1, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/weezer/undone-the-sweater-song-chords-21705", "yt": "LHQqqM5sr7g"}, {"id": 71, "title": "Fell in Love with a Girl", "artist": "The White Stripes", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-white-stripes/fell-in-love-with-a-girl-chords-174859", "yt": "fTH71AAxXmM"}, {"id": 72, "title": "I Just Don't Know What to Do with Myself", "artist": "The White Stripes", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-white-stripes/i-just-dont-know-what-to-do-with-myself-chords-91612", "yt": "wzDG0jA3XVY"}, {"id": 73, "title": "Drain You", "artist": "Nirvana", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/nirvana/drain-you-chords-828622", "yt": "AJUpHxlJUNQ"}, {"id": 74, "title": "On a Plain", "artist": "Nirvana", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/nirvana/on-a-plain-chords-1469158", "yt": "c023U4oQGr4"}, {"id": 75, "title": "Midlife Crisis", "artist": "Faith No More", "level": 3, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/faith-no-more/midlife-crisis-chords-1831954", "yt": "U8b88US-6ts"}, {"id": 76, "title": "Paper Planes", "artist": "M.I.A.", "level": 2, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/m-i-a-/paper-planes-chords-764370", "yt": "ewRjZoRtu0Y"}, {"id": 77, "title": "All Mine", "artist": "Portishead", "level": 3, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/portishead/all-mine-chords-691045", "yt": "GUb4BsgfFFY"}, {"id": 78, "title": "Cannonball", "artist": "The Breeders", "level": 2, "by": ["Roni Fialkow"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-breeders/cannonball-chords-1874991", "yt": "fxvkI9MTQw4"}, {"id": 79, "title": "The Bends", "artist": "Radiohead", "level": 2, "by": ["Joshua Perry"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/radiohead/the-bends-chords-1058195", "yt": "K8z8hLvjb_U"}, {"id": 80, "title": "Stop Me If You Think You've Heard This One Before", "artist": "The Smiths", "level": 2, "by": ["Dori Adar"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-smiths/stop-me-if-you-think-youve-heard-this-one-before-chords-1720713", "yt": "SckD99B51IA"}, {"id": 81, "title": "Heaven Knows I'm Miserable Now", "artist": "The Smiths", "level": 2, "by": ["Dori Adar"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-smiths/heaven-knows-im-miserable-now-chords-1086408", "yt": "TjPhzgxe3L0"}, {"id": 82, "title": "There Is a Light That Never Goes Out", "artist": "The Smiths", "level": 1, "by": ["Dori Adar"], "he": false, "chords": "https://tabs.ultimate-guitar.com/tab/the-smiths/there-is-a-light-that-never-goes-out-chords-84219", "yt": "siO6dkqidc4"}], "photos": ["01_dori_hadas_roni.jpg", "02_ben_gulli_avi.jpg", "03_joker_tsvia_ran.jpg", "04_shuki_dvorka_ariel.jpg", "05_roni_gulli_dori.jpg", "06_avi_hadas_shuki.jpg", "07_ran_dvorka_ben.jpg", "08_tsvia_joker_ariel.jpg", "09_dori_shuki_gulli.jpg", "10_hadas_roni_avi.jpg", "11_gulli_joker_dvorka.jpg", "12_ben_tsvia_dori.jpg", "13_ariel_ran_hadas.jpg", "14_joker_avi_roni_tsvia.jpg", "15_dvorka_shuki_ariel_ran.jpg"]};
+const BASE = "covers/";
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
+};
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwp9dylJ5xvbOynxmyFbE_sPuDVgtvKJZ_Y90c9161ZNrGLMyJ9f7smaPwChdsghCnv/exec";
+let dev = store.get("indie.dev"); if (!dev) { dev = Math.random().toString(36).slice(2, 10); store.set("indie.dev", dev); }
+const NONAME = "❔ בלי שם";
+const byName = b => b === "?" ? NONAME : b;
+
+// played songs are remembered so nothing repeats until the whole pool is used
+let played = new Set(store.get("indie.played") || []);
+let photoQ = [];
+let mode = {k: "all"};
+
+const key = m => m.k + ":" + (m.v || "");
+function pool(m){ return DATA.songs.filter(s => m.k === "all" || (m.k === "band" ? s.artist === m.v : s.by.includes(m.v))); }
+// rhythm: each round is 2-3 easy + 2-3 medium (shuffled), then 1 hard / less-known song
+const plans = {};
+function newRound(){
+  const r = () => 2 + Math.floor(Math.random() * 2);
+  return shuffle([...Array(r()).fill(1), ...Array(r()).fill(2)]).concat([3]);
+}
+const FALLBACK = {1: [1, 2, 3], 2: [2, 1, 3], 3: [3, 2, 1]};
+function nextSong(m){
+  const k = key(m);
+  if (!plans[k] || !plans[k].length) plans[k] = newRound();
+  const want = plans[k].shift();
+  const cur = hist[at] && hist[at].id;
+  let left = pool(m).filter(s => !played.has(s.id));
+  if (!left.length) { pool(m).forEach(s => played.delete(s.id)); left = pool(m).filter(s => s.id !== cur); if (!left.length) left = pool(m); }
+  let pick = [];
+  for (const lv of FALLBACK[want]) { pick = left.filter(s => s.level === lv); if (pick.length) break; }
+  const s = pick[Math.floor(Math.random() * pick.length)];
+  played.add(s.id); store.set("indie.played", [...played]);
+  return s;
+}
+function nextPhoto(){
+  if (!photoQ.length) photoQ = shuffle(DATA.photos);
+  return photoQ.pop();
+}
+const isHe = t => /[֐-׿]/.test(t);
+const label = m => m.k === "all" ? "🔀 shuffle" : m.k === "band" ? "🎸 " + m.v : "🙋 " + byName(m.v);
+
+let favs = new Set(store.get("indie.favs") || []);
+const hist = []; let at = -1;   // songs seen tonight, for the back button
+const byId = id => DATA.songs.find(s => s.id === id);
+const ytUrl = s => "https://www.youtube.com/watch?v=" + s.yt;
+
+function show(m){ mode = m; open(nextSong(m), label(m)); }
+function open(s, lab){
+  played.add(s.id); store.set("indie.played", [...played]);
+  hist.splice(at + 1); hist.push({id: s.id, p: nextPhoto(), label: lab}); at = hist.length - 1;
+  render();
+}
+function render(){
+  const h = hist[at], s = byId(h.id), p = h.p;
+  $("mode").textContent = h.label;
+  $("photo").src = BASE + p; $("bg").style.backgroundImage = `url("${BASE + p}")`;
+  $("song").textContent = s.title; $("song").className = "song" + (isHe(s.title) ? "" : " ltr");
+  $("artist").textContent = "🎤 " + s.artist; $("artist").className = "artist" + (isHe(s.artist) ? "" : " ltr");
+  $("by").textContent = "🙋 " + s.by.map(byName).join(" + ");
+  $("card").href = s.chords; $("chordsBtn").href = s.chords; $("ytBtn").href = ytUrl(s);
+  paintFav(); $("prev").disabled = at <= 0;
+  closePick();
+  $("list").style.display = "none"; $("home").style.display = "none"; $("result").style.display = "block"; document.body.style.overflow = "hidden";
+  const c = $("card"); c.classList.remove("enter"); void c.offsetWidth; c.classList.add("enter");
+  window.scrollTo({top: 0, behavior: "smooth"});
+  updateCount();
+}
+function paintFav(){ const on = favs.has(hist[at].id); $("fav").textContent = on ? "★" : "☆"; $("fav").classList.toggle("on", on); }
+function toggleFav(id){
+  const on = !favs.has(id); on ? favs.add(id) : favs.delete(id); store.set("indie.favs", [...favs]); updateCount();
+  const s = byId(id);   // also to Dori's sheet (row name "♥ מועדף")
+  if (ENDPOINT) fetch(ENDPOINT, {method: "POST", mode: "no-cors", headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify({name: "♥ מועדף", shortlist: on ? "on" : "off", ranking: [{rank: 0, id, title: s.title, artist: s.artist, dev}]})}).catch(() => {});
+}
+function updateCount(){
+  const left = DATA.songs.filter(s => !played.has(s.id)).length;
+  $("count").textContent = `${DATA.songs.length} שירים · נשארו ${left} שעוד לא שרנו · ★ ${favs.size}`;
+}
+
+// pickers: by band / by who brought it
+function groups(k){
+  const n = {};
+  for (const s of DATA.songs) for (const v of (k === "band" ? [s.artist] : s.by)) n[v] = (n[v] || 0) + 1;
+  return Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+function openPick(k){
+  $("pickT").textContent = k === "band" ? "🎸 בחרו להקה" : "🙋 מי הביא?";
+  $("opts").innerHTML = "";
+  for (const [v, n] of groups(k)) {
+    const b = document.createElement("button");
+    b.className = "opt" + (k === "by" ? " big2" : "");
+    b.innerHTML = `<bdi></bdi><b>${n}</b>`; b.querySelector("bdi").textContent = k === "band" ? v : byName(v);
+    b.onclick = e => { burst(e.clientX, e.clientY); setTimeout(() => show({k, v}), 200); };
+    $("opts").appendChild(b);
+  }
+  $("pickBg").style.display = "block"; $("pick").style.display = "block"; $("pick").scrollTop = 0;
+}
+function closePick(){ $("pickBg").style.display = "none"; $("pick").style.display = "none"; }
+
+// song list
+let filt = "all";
+function drawList(){
+  const rows = DATA.songs.filter(s => filt === "all" || (filt === "fav" ? favs.has(s.id) : !played.has(s.id)));
+  $("rows").innerHTML = rows.length ? "" : '<p style="text-align:center;opacity:.6;padding:30px">אין כאן כלום עדיין</p>';
+  for (const s of rows) {
+    const d = document.createElement("div");
+    d.className = "li" + (played.has(s.id) ? " done" : "");
+    d.innerHTML = `<button class="st${favs.has(s.id) ? " on" : ""}">${favs.has(s.id) ? "★" : "☆"}</button>
+      <div class="tx" dir="auto"><div class="t"></div><div class="a"></div></div>${played.has(s.id) ? '<span class="ok">✓ שרנו</span>' : ""}<a class="pl" target="_blank" rel="noopener">▶</a>`;
+    d.querySelector(".t").textContent = s.title; d.querySelector(".a").textContent = s.artist + " · 🙋 " + s.by.map(byName).join(" + ");
+    d.querySelector(".pl").href = ytUrl(s); d.querySelector(".pl").onclick = e => e.stopPropagation();
+    d.querySelector(".st").onclick = e => { e.stopPropagation(); toggleFav(s.id); drawList(); };
+    d.onclick = () => open(s, "📜 מהרשימה");
+    $("rows").appendChild(d);
+  }
+  ["fAll", "fFav", "fLeft"].forEach(k => $(k).classList.toggle("on", k === {all: "fAll", fav: "fFav", left: "fLeft"}[filt]));
+}
+function openList(){ drawList(); $("list").style.display = "block"; $("list").scrollTop = 0; document.body.style.overflow = "hidden"; }
+
+// favourites out: phone share sheet (WhatsApp etc.), else WhatsApp web; copy as backup
+function favText(){
+  const f = DATA.songs.filter(s => favs.has(s.id));
+  return "★ המועדפים מערב אינדי 📼\n\n" + f.map((s, i) => `${i + 1}. ${s.title} – ${s.artist}\n🎸 ${s.chords}\n▶ ${ytUrl(s)}`).join("\n\n");
+}
+function toast(m){ const t = $("toast"); t.textContent = m; t.style.display = "block"; setTimeout(() => t.style.display = "none", 1800); }
+function sendFavs(){
+  if (!favs.size) return toast("עוד אין מועדפים – לחצו ☆ על שיר");
+  const text = favText();
+  if (navigator.share) navigator.share({title: "המועדפים מערב אינדי", text}).catch(() => {});
+  else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+}
+function copyFavs(){
+  if (!favs.size) return toast("עוד אין מועדפים");
+  navigator.clipboard.writeText(favText()).then(() => toast("הועתק ✓"), () => toast("לא הצליח להעתיק"));
+}
+
+// heart burst on every tap
+function burst(x, y){
+  const em = ["🎧","📼","💿","🎸","✨","🌙"];
+  for (let i = 0; i < 14; i++) {
+    const d = document.createElement("div");
+    d.textContent = em[i % em.length];
+    d.style.cssText = `position:fixed;left:${x}px;top:${y}px;font-size:${18+Math.random()*16}px;pointer-events:none;z-index:60;transition:transform .9s cubic-bezier(.1,.8,.3,1),opacity .9s`;
+    document.body.appendChild(d);
+    const a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 110;
+    requestAnimationFrame(() => { d.style.transform = `translate(${Math.cos(a)*r}px,${Math.sin(a)*r - 40}px) rotate(${Math.random()*80-40}deg)`; d.style.opacity = 0; });
+    setTimeout(() => d.remove(), 950);
+  }
+}
+function go(m){ return e => { burst(e.clientX || innerWidth/2, e.clientY || innerHeight/2); setTimeout(() => show(m), 220); }; }
+$("goAll").onclick = go({k: "all"}); $("goBand").onclick = () => openPick("band"); $("goBy").onclick = () => openPick("by");
+$("pickBg").onclick = closePick; $("closePick").onclick = closePick;
+$("another").onclick = e => { burst(e.clientX, e.clientY); show(mode); };
+$("prev").onclick = () => { if (at > 0) { at--; render(); } };
+$("fav").onclick = e => { toggleFav(hist[at].id); paintFav(); if (favs.has(hist[at].id)) burst(e.clientX, e.clientY); };
+$("toList").onclick = openList; $("openList").onclick = openList;
+$("closeList").onclick = () => { $("list").style.display = "none"; if ($("result").style.display !== "block") document.body.style.overflow = ""; };
+$("fAll").onclick = () => { filt = "all"; drawList(); }; $("fFav").onclick = () => { filt = "fav"; drawList(); }; $("fLeft").onclick = () => { filt = "left"; drawList(); };
+$("sendFavs").onclick = sendFavs; $("sendFavs2").onclick = sendFavs; $("copyFavs").onclick = copyFavs;
+$("back").onclick = () => { $("result").style.display = "none"; document.body.style.overflow = ""; $("home").style.display = "flex"; };
+$("card").addEventListener("click", e => burst(e.clientX, e.clientY));
+$("chordsBtn").onclick = e => burst(e.clientX, e.clientY);
+
+// floating hearts in the sky
+const sky = $("sky"), HEARTS = ["🎧","📼","💿","🎸","🌙","☕","🚲"];
+function spawn(){
+  const h = document.createElement("div");
+  h.className = "fh"; h.textContent = HEARTS[Math.floor(Math.random()*HEARTS.length)];
+  const dur = 9 + Math.random() * 9;
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = (16 + Math.random() * 26) + "px";
+  h.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+  h.style.setProperty("--s", (0.6 + Math.random() * 0.8).toFixed(2));
+  h.style.animationDuration = dur + "s";
+  sky.appendChild(h); setTimeout(() => h.remove(), dur * 1000);
+}
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { for (let i = 0; i < 8; i++) setTimeout(spawn, i * 500); setInterval(spawn, 900); }
+
+// preload photos
+DATA.photos.forEach(p => { const i = new Image(); i.src = BASE + p; });
+updateCount();
+</script>
+</body>
+</html>
